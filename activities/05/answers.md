@@ -70,10 +70,19 @@ C3. Slide 19: Run to convergence with γ = 0.9, slip 10%. Record V(s₁), V(s₅
 Answer: Without cliff, (γ = 0.9, 10% slip): V(s_1) = 6.96, V(s_5) = 8.68, V(s_8) = 9.78. With s_6 as a cliff, V(s_3) = 4.67, and the arrow in s_3 points Left (<--)
 
 **Verify:**
+- Prompt 1 (Q-values for s₈): ✅ — All four values match Slide 18 (C2): Right = 9.00, Up = 0.50, Left = 0.50, Down = -0.57.
+- Prompt 2 (Cliff at s₆): ✅ — Matches Slide 19 (C3): ticking the cliff flips the optimal arrow in s₃ from Down to Left (with V(s₃) = 4.67) to avoid the 90% chance of hitting the -10 penalty.
+- Prompt 3 (Why s₉ future value is 0.0): ✅ — Matches Slide 18's calculation (0.9 × (10 + 0.9 × 0.0) = 9.0), since s₉ is a terminal goal state with no steps after it.
 
 **Summary (3 bullets):**
+- In a stochastic environment like Grid World, actions don't always succeed (90% intended, 10% slip), so the agent must plan using expected values rather than assuming every move works.
+- The Bellman equation calculates a state's value by weighing every possible outcome's probability against its immediate reward plus discounted future value.
+- Value iteration repeats Bellman updates across the grid until the values converge, revealing the optimal policy (π*) that balances shorter paths against big risks like cliffs.
 
 **Quiz question for Kristelle (answer at the bottom of this file):**
+1. In Slide 16's Grid World, why does moving Right from s₃ give a negative average reward (-0.90)?
+2. On Slide 18, if all V values start at 0, why do Up and Left from s₈ still have a positive Q-value of 0.50?
+3. On Slide 19, when s₆ becomes a cliff (-10), which direction does the optimal arrow in s₃ point, and why?
 
 
 ## Station D (Kristelle)
