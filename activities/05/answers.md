@@ -48,32 +48,63 @@ Answer: Switch point γ = 0.836 (where 2 = 10 * γ^9). At γ = 0.8, G(snack) = 2
 
 
 
-## Station B (Partner 2)
-(same headings as Station A)
+## Station B (Kristelle)
+**Explore:** <br>
 
-## Station C (Partner 1)
-(same headings)
+**Verify:**
 
-## Station D (Partner 2)
-(same headings)
+**Summary (3 bullets):**
+
+**Quiz question for Kristelle (answer at the bottom of this file):**
+
+
+## Station C (Elia)
+**Explore:** <br>
+
+**Verify:**
+
+**Summary (3 bullets):**
+
+**Quiz question for Kristelle (answer at the bottom of this file):**
+
+
+## Station D (Kristelle)
+**Explore:** <br>
+
+**Verify:**
+
+**Summary (3 bullets):**
+
+**Quiz question for Kristelle (answer at the bottom of this file):**
+
 
 ## Teach-backs
 For each station: the claim the listener checked, slide, ✅/❌, listener's initials; the quiz answer and whether it was right.
 
 ## Catch the AI
-Prompt: · What the AI said: · Why it's wrong (slide and numbers):
+| Your Prompt | What the AI Said | Why it's Wrong (slide + numbers) |
+| --- | --- | --- |
+
 
 ## Exit ticket (each partner alone, no AI)
-Partner 1: E1 … E2 … E3 … E4 …
+**Elia:** <br>
+E1. Name the four things in the agent–environment loop, and say which one is the agent’s only learning signal.
+
+E2. With γ = 0.9, is +10 three steps from now worth more or less than +8 right now? Show the multiplication.
+
+E3. In one sentence: why did the agent on slide 19 avoid walking past the cliff even though the path is shorter?
+
+E4. Why can’t we store a Q-table for an Atari game played from pixels, and what replaces it?
 Partner 2: E1 … E2 … E3 … E4 …
 
 ## Quiz answers
 
-Station A:
+**Station A:**
 1.
 2.
 3. 
-Station B:
-Station C:
-Station D:
+
+**Station B:**
+**Station C:**
+**Station D:**
 
