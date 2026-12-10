@@ -43,8 +43,8 @@ Answer: Switch point γ = 0.836 (where 2 = 10 * γ^9). At γ = 0.8, G(snack) = 2
 
 **Quiz question for Kristelle (answer at the bottom of this file):**
 1. According to the Markov Property (Slide 7), what are the only two things that determine the future state of a system?
-2. If an agent's discount factor ($\gamma$) is close to $0$ (Slide 7), is the agent "short-sighted" or "far-sighted," and what kind of reward does it focus on?
-3. On Slide 8, if $\gamma = 0.8$, does the agent choose Snack now ($+2$) or Feast later ($+10$ in 9 steps)? At roughly what $\gamma$ value does it switch its preference?
+2. If an agent's discount factor γ is close to 0 (Slide 7), is the agent "short-sighted" or "far-sighted," and what kind of reward does it focus on?
+3. On Slide 8, if γ  = 0.8, does the agent choose Snack now (+2) or Feast later (+10 in 9 steps)? At roughly what γ value does it switch its preference?
 
 
 
@@ -60,6 +60,14 @@ Answer: Switch point γ = 0.836 (where 2 = 10 * γ^9). At γ = 0.8, G(snack) = 2
 
 ## Station C (Elia)
 **Explore:** <br>
+C1. Slide 16: put the agent on s₈ and try Right 100 times. How many went as intended? Then put it on s₃ and try Right 100 times. What is the average reward, and why is it negative?
+Answer: From s_8 (Right, 100 times), 91 went as intended (and 9 slipped). From s_3 (Right, 100 times), the average reward is -0.90. It's negative because s_3 is on the right edge of the grid, so moving Right bumps into the wall and gives a -1 penalty (which happened 90 times), while slipping into s_2 or s_6 only gives 0 reward.
+
+C2. Slide 18: step to the end. Record the four action values for s₈ (Right, Up, Left, Down).
+Answer: Right: 9.00, Up: 0.50, Left: 0.50, and Down: -0.57.
+
+C3. Slide 19: Run to convergence with γ = 0.9, slip 10%. Record V(s₁), V(s₅), V(s₈). Then tick s₆ is a cliff, run again, and record V(s₃) and the arrow in s₃.
+Answer: Without cliff, (γ = 0.9, 10% slip): V(s_1) = 6.96, V(s_5) = 8.68, V(s_8) = 9.78. With s_6 as a cliff, V(s_3) = 4.67, and the arrow in s_3 points Left (<--)
 
 **Verify:**
 
