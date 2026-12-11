@@ -188,12 +188,17 @@ For each station: the claim the listener checked, slide, ✅/❌, listener's ini
 ## Exit ticket (each partner alone, no AI)
 **Elia:** <br>
 E1. Name the four things in the agent–environment loop, and say which one is the agent’s only learning signal.
+The four components are the state, action, reward, and next state. The reward serves as the agent's learning signal.
 
 E2. With γ = 0.9, is +10 three steps from now worth more or less than +8 right now? Show the multiplication.
+It is worth less because $10 \times 0.9^3 = 7.29$, which is lower than the immediate reward of $8$.
 
 E3. In one sentence: why did the agent on slide 19 avoid walking past the cliff even though the path is shorter?
+The agent avoided the cliff because taking the shorter path could result in a large penalty if it accidentally slipped.
 
 E4. Why can’t we store a Q-table for an Atari game played from pixels, and what replaces it?
+A Q-table would require too much memory because there are too many possible pixel combinations. A deep neural network is used instead to estimate Q-values.
+
 Partner 2: E1 … E2 … E3 … E4 …
 
 ## Quiz answers
