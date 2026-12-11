@@ -1,10 +1,11 @@
 # Ask, Verify, Teach: Deep RL
-Pair number:
-Partner 1: Elia Fel P. Bado, 2022-0427, Gemini
-Partner 2: (name, student ID, AI tool)
+Pair number:  
+Partner 1: Elia Fel P. Bado, 2022-0427, Gemini   
+Partner 2: Kristelle Marie M. Ybanez, 2022-1242, ChatGPT
 
-## Warm-up
+## Warm-up (each partner, before comparing)
 **Elia:** <br>
+
 W1. In supervised learning someone gives you the right answer. What does a reinforcement learning agent get instead?
 Answer: Instead of being told the right answer, a reinforcement learning agent gets a reward (a score or penalty) from the environment after each action, which it uses to learn through trial and error.
 
@@ -13,6 +14,7 @@ Answer: The agent stops waiting for the +10 when the discount factor $ γ is abo
 
 W3. In a 3×3 grid where every move has a 10% chance to slip, would you rather walk next to a cliff or take a longer path through the middle? Why?
 Answer: I would rather take the longer path through the middle because a single unlucky slip next to the cliff could cause a huge penalty and end the episode.
+
 
 **Kristelle:**
 
@@ -24,6 +26,8 @@ Answer: I would rather take the longer path through the middle because a single 
 
 **W3.** In a 3×3 grid where every move has a 10% chance to slip, would you rather walk next to a cliff or take a longer path through the middle? Why?
 > I’d take the longer path through the middle. Walking next to the cliff is shorter, but with a 10% chance to slip on each move, one unlucky slip off the edge loses way too many points. Taking a few extra safe steps is worth it.
+
+
 
 
 ## Station A (Elia)
@@ -52,6 +56,7 @@ Answer: Switch point γ = 0.836 (where 2 = 10 * γ^9). At γ = 0.8, G(snack) = 2
 1. According to the Markov Property (Slide 7), what are the only two things that determine the future state of a system?
 2. If an agent's discount factor γ is close to 0 (Slide 7), is the agent "short-sighted" or "far-sighted," and what kind of reward does it focus on?
 3. On Slide 8, if γ  = 0.8, does the agent choose Snack now (+2) or Feast later (+10 in 9 steps)? At roughly what γ value does it switch its preference?
+
 
 
 
@@ -106,6 +111,8 @@ B3. Slide 12: in the maze picture, every step costs −1. What is the value of t
 
 Why does knowing $Q^\pi(s,a)$ allow an agent to choose the best action without knowing environment transition probabilities $P(s'\mid s,a)$, whereas $V^\pi(s)$ alone cannot?
 
+
+
 ## Station C (Elia)
 **Explore:** <br>
 C1. Slide 16: put the agent on s₈ and try Right 100 times. How many went as intended? Then put it on s₃ and try Right 100 times. What is the average reward, and why is it negative?
@@ -131,6 +138,7 @@ Answer: Without cliff, (γ = 0.9, 10% slip): V(s_1) = 6.96, V(s_5) = 8.68, V(s_8
 1. In Slide 16's Grid World, why does moving Right from s₃ give a negative average reward (-0.90)?
 2. On Slide 18, if all V values start at 0, why do Up and Left from s₈ still have a positive Q-value of 0.50?
 3. On Slide 19, when s₆ becomes a cliff (-10), which direction does the optimal arrow in s₃ point, and why?
+
 
 
 ## Station D (Kristelle)
@@ -178,15 +186,26 @@ D4. Slide 27: highlight Actor-Critic. Which algorithms light up?
 
 
 ## Teach-backs
-For each station: the claim the listener checked, slide, ✅/❌, listener's initials; the quiz answer and whether it was right.
+
+| Station | Claim checked by the listener | Slide | Check | Listener's initials | Quiz answer | Result |
+|---|---|---|---|---|---|---|
+| A | Under the Markov property, the next state depends only on the current state and current action, not on past history. | 7 | ✅ | K.Y. | Only the current state and current action are needed, not past history. | Right (✅) |
+| B | The state-value function evaluates the expected return from a state, while the action-value function evaluates the expected return from taking a specific action in a state and then following the policy. | 12 | ✅ | E. | The Q-function evaluates state–action pairs, allowing direct selection of the action with the highest Q-value. The V-function evaluates states only and requires additional information about transitions and rewards to compare actions. | Right (✅) |
+| C | With a 10% slip probability and initial state values of zero, moving Right from $s_8$ has an expected action value of 9.00. | 19 | ✅ | K.Y. | Left, toward $s_2$, because moving Down has a 90% chance of entering the cliff at $s_6$ and receiving a −10 reward when the cliff option is enabled. | Right (✅) |
+| D | SAC and DDPG are Actor-Critic algorithms suitable for continuous control tasks, such as robotic arm control. | 27 | ✅ | E. | SAC or DDPG is more suitable than standard DQN because robotic arms require continuous joint movements. Experience replay reduces sample correlations and reuses past experiences, while target networks stabilize learning targets. | Right (✅) |
+
+
 
 ## Catch the AI
-| Your Prompt | What the AI Said | Why it's Wrong (slide + numbers) |
-| --- | --- | --- |
 
+| Your prompt | What the AI said | Why it differs from the slide (slide + numbers) |
+|---|---|---|
+| In a 3×3 Grid World where the goal $s_9$ gives a +10 reward and $\gamma = 0.9$, what is $Q(s_8,\text{Right})$ on the first Bellman backup when all initial state values are zero? | The AI answered +10, assuming deterministic movement. | Slide 18 uses a 10% slip probability. Therefore, the expected action value is $0.9(10+0.9(0))+0.1(0+0.9(0))=9.00$. Slide 19 also confirms this value. |
 
 ## Exit ticket (each partner alone, no AI)
+
 **Elia:** <br>
+
 E1. Name the four things in the agent–environment loop, and say which one is the agent’s only learning signal.
 The four components are the state, action, reward, and next state. The reward serves as the agent's learning signal.
 
@@ -199,20 +218,42 @@ The agent avoided the cliff because taking the shorter path could result in a la
 E4. Why can’t we store a Q-table for an Atari game played from pixels, and what replaces it?
 A Q-table would require too much memory because there are too many possible pixel combinations. A deep neural network is used instead to estimate Q-values.
 
-Partner 2: E1 … E2 … E3 … E4 …
+### Kristelle
+
+**E1.** The four components are state, action, reward, and next state. The reward is the agent's only learning signal.
+
+**E2.** It is worth less than +8 right now because $10 \times 0.9^3 = 7.29$. Since $7.29 < 8$, the immediate reward is preferred.
+
+**E3.** The agent chose the longer, safer path because the risk of slipping into the cliff and receiving a large negative reward outweighed the benefit of taking the shorter path.
+
+**E4.** An Atari game has an enormous number of possible pixel-based states, making a Q-table impractical to store. A deep neural network replaces the Q-table by approximating Q-values, as in DQN.
+
+
+
+
 
 ## Quiz answers
 
-**Station A:**
-1.
-2.
-3. 
+**Station A Quiz Answers:**
 
-**Station B:**
-1. Reaching requires smooth, continuous joint actions rather than a small discrete set, and SAC/DDPG support continuous control—while experience replay reduces correlated samples/reuses data and target networks keep target values steady during training.
-   
-**Station C:**
+1. Only the **current state** and the **current action**, not the history of previous states and actions.
 
-**Station D:**
-1. Because $Q^\pi(s,a)$ already scores each specific state–action pair over expected future outcomes, the agent can pick $\arg\max_a Q^\pi(s,a)$ directly, whereas $V^\pi(s)$ only scores states and needs transition probabilities to evaluate which next state each action leads to.
+2. **Short-sighted** — the agent prioritizes immediate rewards over future rewards.
 
+3. The agent chooses **Snack now** because $G(\text{snack}) = 2.00$ is greater than $G(\text{feast}) = 1.34$. The preference switches at $\gamma \approx 0.836$.
+
+**Station B Quiz Answer:**
+
+Because $Q^\pi(s,a)$ evaluates each state–action pair based on its expected return, the agent can directly select the action with the highest Q-value using $\arg\max_a Q^\pi(s,a)$. In contrast, $V^\pi(s)$ evaluates states only and requires additional information about transition probabilities and rewards to compare possible actions.
+
+**Station C Quiz Answers:**
+
+1. Since $s_3$ is on the right edge, moving Right results in a wall collision with a reward of $-1$ 90% of the time, while slipping into $s_2$ or $s_6$ gives a reward of $0$. This results in an average reward of $-0.90$.
+
+2. There is a 5% chance of slipping Right into the terminal goal $s_9$, which gives a reward of $+10$. Therefore, the expected reward is $0.05 \times 10 = 0.50$.
+
+3. **Left (toward $s_2$)** — moving Down has a 90% chance of falling into the cliff at $s_6$, receiving a reward of $-10$, and ending the episode.
+
+**Station D Quiz Answer:**
+
+Reaching for a cup requires smooth, continuous joint movements, making SAC or DDPG more suitable than standard DQN. Experience replay reduces correlations between training samples and allows past experiences to be reused, while target networks stabilize learning targets.
